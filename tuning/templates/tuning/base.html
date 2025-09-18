@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Чиптюнинг{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Подключаем Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <!-- Верхний контактный бар -->
+        <div class="top-bar">
+            <div class="container top-bar-container">
+                <div class="contact-info">
+                    <span><i class="fa-solid fa-phone"></i> +7 (999) 123-45-67</span>
+                    <span><i class="fa-solid fa-envelope"></i> info@chiptuning.ru</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-vk"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основной навигационный бар -->
+        <div class="main-nav">
+            <div class="container nav-container">
+                <h1><i class="fa-solid fa-car-burst"></i> Чиптюнинг</h1>
+                <nav>
+                    <a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Главная</a>
+                    <a href="{% url 'cars' %}"><i class="fa-solid fa-car-side"></i> Машины</a>
+                    <a href="{% url 'chiptunes' %}"><i class="fa-solid fa-microchip"></i> Чиптюнинг</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><i class="fa-regular fa-copyright"></i> 2025 Все права защищены</p>
+        </div>
+    </footer>
+</body>
+</html>
